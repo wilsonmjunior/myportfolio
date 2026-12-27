@@ -158,6 +158,21 @@ function drawGraph() {
     const {x,y}=points[i], main=points[0].x;
     const prev=points[i-1];
     const color=getComputedStyle(stop.row).getPropertyValue('--node').trim();
+    if (getComputedStyle(timeline).display==='grid') {
+      const box=stop.job.getBoundingClientRect();
+      if(i===4){
+        const edge=origin.width-5;
+        const split=points[2];
+        line(stop,'M'+split.x+' '+split.y+'H'+(edge-20)+'q20 0 20 20V'+(y-20)+'q0 20 -20 20H'+x,'var(--violet)');
+        line(stop,'M'+prev.x+' '+prev.y+'H'+(edge-70)+'q40 0 70 25','#efaa18');
+      } else if(i===3){
+        line(stop,'M'+prev.x+' '+prev.y+'Q'+(prev.x+42)+' '+y+' '+(prev.x+100)+' '+y+'H'+x,'#efaa18');
+      } else if(prev){
+        line(stop,'M'+prev.x+' '+prev.y+'L'+x+' '+y,'var(--violet)');
+      }
+      line(stop,'M'+x+' '+y+'V'+(box.top-origin.top),color);
+      return;
+    }
     if (i) {
       line(stop,'M'+main+' '+prev.y+'V'+y,'var(--violet)');
       if(x!==main || prev.x!==main){
