@@ -4,43 +4,128 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wilson Matokanovic Junior | Front-end & Mobile</title>
 <meta name="description" content="Portfólio de Wilson Matokanovic Junior, desenvolvedor Front-end e Mobile especializado em React Native, Expo e TypeScript.">
+<script>
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+let chosenTheme;
+try { chosenTheme = localStorage.getItem('wm-theme'); } catch {}
+function currentTheme() {
+  return chosenTheme === 'dark' || chosenTheme === 'light' ? chosenTheme : systemDark.matches ? 'dark' : 'light';
+}
+document.documentElement.dataset.theme = currentTheme();
+</script>
 <link rel="stylesheet" href="style.css">
 <script defer src="motion/page.js"></script>
 </head>
 <body>
-<header class="dock"><a class="brand" href="#inicio" aria-label="Início">wm<span>.</span></a><nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav><a class="pill cv" href="curriculo-en.pdf" download>CV <span aria-hidden="true">↓</span></a></header>
+<header class="dock"><a class="brand" href="#inicio" aria-label="Início">wm<span>.</span></a><nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav><div class="progress" aria-hidden="true"></div><div class="tools">
+<button type="button" class="pill theme" aria-label="Tema escuro" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="night" d="M21 14A9.4 9.4 0 0 1 10 3 9.1 9.1 0 1 0 21 14Z"/>
+<g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button>
+<details class="cv-picker"><summary class="pill cv" aria-label="Baixar currículo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> CV</summary><div class="cv-options"><a href="curriculo-pt.pdf" download="Wilson-Matokanovic-Junior-PT.pdf">Português</a><a href="curriculo-en.pdf" download="Wilson-Matokanovic-Junior-EN.pdf" hreflang="en">English</a></div></details></div></header>
 <main id="inicio">
 <section class="hero wrap">
 <div class="intro">
 <p class="eyebrow"><i></i> FRONT-END & MOBILE DEVELOPER</p>
-<h1>Wilson<br>Matokanovic <em>Junior</em></h1>
-<p class="lede">Desenvolvo apps para iOS e Android e interfaces web com React Native, Expo e TypeScript. Tenho mais de cinco anos de experiência em desenvolvimento de software.</p>
-<div class="actions"><a class="pill primary" href="#projetos">Explorar projetos <span aria-hidden="true">↘</span></a><a class="pill" href="https://github.com/wilsonmjunior">GitHub <span aria-hidden="true">↗</span></a></div>
+<h1>Wilson<br>Matokanovic<br><em>Junior</em></h1>
+<p class="lede">Desenvolvo apps para iOS e Android e interfaces web com React Native, Expo e TypeScript. Atuo há mais de cinco anos com desenvolvimento de software.</p>
+<div class="actions"><a class="pill primary" href="#projetos"><b aria-hidden="true">▶</b> Explorar projetos</a><a class="pill" href="https://github.com/wilsonmjunior">GitHub</a></div>
 </div>
-<div class="art" aria-hidden="true"><iframe src="motion/hyperframes.html?site" title="Monograma animado" tabindex="-1"></iframe><div class="orb"></div><div class="tile"><b>wm<span>.</span></b></div><div class="float one">⌘</div><div class="float two">&lt;/&gt;</div></div>
+<div class="art">
+<i class="spark"></i><i class="spark"></i><i class="spark"></i>
+<button class="machine" aria-label="Wilson em pixel art — alternar entre dia e noite" aria-pressed="false">
+<span class="side"></span><span class="top"></span>
+<span class="face">
+<span class="bezel"><span class="screen">
+<svg viewBox="0 0 128 88" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+<defs>
+<path id="cloud" fill="#fff" d="M0 0v-4h4v-3h5v-4h10v3h4v4h5v4z"/>
+<path id="peak" d="M0 0v-10h5v-6h5v-6h6v-6h8v-5h12v5h6v6h5v8h5v8h6V0Z"/>
+</defs>
+<g class="sky"><use href="#cloud" x="-4" y="26"/><use href="#cloud" x="98" y="42"/><use href="#cloud" x="13" y="54"/></g>
+<path fill="#fff9bc" d="M96 12h2v6h-2zM94 14h6v2h-6zM34 9h2v2h-2zM15 36h2v6h-2zM13 38h6v2h-6zM87 51h2v2h-2zM115 8h2v2h-2z"/>
+<g fill="#87bcff"><use href="#peak" x="-24" y="89"/><use href="#peak" x="78" y="90"/></g>
+<g fill="#446aff"><use href="#peak" x="7" y="102"/><use href="#peak" x="98" y="81"/></g>
+<path fill="#179658" d="M0 66h12v4h12v4h13v4h39v-4h12v-5h10v-4h20v4h10v19H0z"/>
+<path fill="#95ed45" d="M0 62h12v4h12v4h13v4h12v4h27v-7h12v-5h10v-5h20v4h10v7h-12v-5h-15v5h-9v5H81v6H45v-5H32v-4H21v-4H8v-3H0z"/>
+<path class="moon-icon" fill="#fff4b2" d="M104 8h7v2h-4v3h-2v6h3v2h6v-2h2v4h-3v2h-10v-2h-3v-3h-2v-7h2v-3h4z"/>
+</svg>
+<img class="avatar" src="assets/wilson.webp" fetchpriority="high" alt="Wilson em pixel art com camisa xadrez vermelha">
+<i class="note"></i><i class="note second"></i>
+</span></span>
+<span class="controls"><span class="pad"></span><span class="wm">wm<span>.</span></span><span class="keys"><i></i><i></i><i></i><i></i></span></span>
+<span class="base"><i></i></span>
+</span></button></div>
 </section>
 <section id="projetos" class="wrap section">
 <p class="eyebrow">PORTFÓLIO</p><h2>Projetos selecionados<span>.</span></h2>
 <div class="grid">
-<article class="card aly"><div class="visual"><span class="tag">● Em produção</span><div class="project-mark">aly<span>.</span></div><img src="assets/aly.webp" alt="Tela do aplicativo Alymente" loading="lazy"></div><div class="card-body"><p class="eyebrow">IOS · ANDROID</p><h3>Alymente</h3><p>App de benefícios corporativos. Trabalhei na arquitetura do app, na integração com Apple Wallet, nas notificações com OneSignal e na publicação com EAS.</p><div class="actions"><a class="pill" href="https://apps.apple.com/br/app/alymente/id1446081280">App Store ↗</a><a class="pill" href="https://play.google.com/store/apps/details?id=br.com.alymenteapp">Google Play ↗</a></div></div></article>
-<article class="card sleep"><div class="visual"><span class="tag">● Em produção</span><div class="project-mark">SleepUp</div><img src="assets/sleepup-boas-vindas.jpg" alt="Tela de boas-vindas do SleepUp" loading="lazy"></div><div class="card-body"><p class="eyebrow">IOS · ANDROID</p><h3>SleepUp</h3><p>Aplicativo de saúde do sono com diário, conteúdos guiados e programas de acompanhamento.</p><div class="actions"><a class="pill" href="https://apps.apple.com/br/app/sleepup/id1481275825">App Store ↗</a><a class="pill" href="https://play.google.com/store/apps/details?id=com.sleepup.app">Google Play ↗</a></div></div></article>
-<article class="card kurio"><div class="visual"><span class="tag">Projeto web</span><div class="project-mark">Kurio<span>.</span></div><img class="kurio-preview" src="assets/kurio.jpg" alt="Página inicial do Kurio com os lançamentos e o catálogo de NFTs" loading="lazy"></div><div class="card-body"><p class="eyebrow">REACT · TYPESCRIPT · VITE</p><h3>Kurio</h3><p>Marketplace experimental de NFTs com catálogo, favoritos, carrinho e checkout com carteira simulada. Usa MSW e Socket.IO para simular API e eventos no navegador.</p><div class="actions"><a class="pill" href="https://github.com/wilsonmjunior/nftsapp">Ver repositório ↗</a></div></div></article>
-<article class="card gym"><div class="visual"><span class="tag">Projeto mobile</span><div class="project-mark">Heracles<br>Gym</div><img src="assets/gym.png" alt="Tela do Heracles Gym" loading="lazy"></div><div class="card-body"><p class="eyebrow">REACT NATIVE · EXPO</p><h3>Heracles Gym</h3><p>App de academia com navegação mobile, integração com API e autenticação JWT.</p><div class="actions"><a class="pill" href="https://github.com/wilsonmjunior/heracles-app">Ver repositório ↗</a></div></div></article>
+<article class="card aly"><div class="visual"><span class="tag">● Em produção</span><div class="project-mark">aly<span>.</span></div><img src="assets/aly.webp" alt="Tela do aplicativo Alymente" loading="lazy"></div><div class="card-body"><p class="eyebrow">IOS · ANDROID</p><h3>Alymente</h3><p>App de benefícios corporativos. Trabalhei na arquitetura do app, na integração com Apple Wallet, nas notificações com OneSignal e na publicação com EAS.</p><div class="actions"><a class="pill" href="https://apps.apple.com/br/app/alymente/id1446081280">App Store</a><a class="pill" href="https://play.google.com/store/apps/details?id=br.com.alymenteapp">Google Play</a></div></div></article>
+<article class="card sleep"><div class="visual"><span class="tag">● Em produção</span><div class="project-mark">SleepUp</div><img src="assets/sleepup-boas-vindas.jpg" alt="Tela de boas-vindas do SleepUp" loading="lazy"></div><div class="card-body"><p class="eyebrow">IOS · ANDROID</p><h3>SleepUp</h3><p>Aplicativo de saúde do sono com diário, conteúdos guiados e programas de acompanhamento. O app se conecta ao Apple Watch e a smartwatches Android.</p><div class="actions"><a class="pill" href="https://apps.apple.com/br/app/sleepup/id1481275825">App Store</a><a class="pill" href="https://play.google.com/store/apps/details?id=com.sleepup.app">Google Play</a></div></div></article>
+<article class="card kurio"><div class="visual"><span class="tag">Projeto web</span><div class="project-mark">Kurio<span>.</span></div><img class="kurio-preview" src="assets/kurio.jpg" alt="Página inicial do Kurio com os lançamentos e o catálogo de NFTs" loading="lazy"></div><div class="card-body"><p class="eyebrow">REACT · TYPESCRIPT · VITE</p><h3>Kurio</h3><p>Marketplace experimental de NFTs com catálogo, favoritos, carrinho e checkout com carteira simulada. Usa MSW e Socket.IO para simular API e eventos no navegador.</p><div class="actions"><a class="pill" href="https://github.com/wilsonmjunior/nftsapp">Ver repositório</a></div></div></article>
+<article class="card gym"><div class="visual"><span class="tag">Projeto mobile</span><div class="project-mark">Heracles<br>Gym</div><img src="assets/gym.png" alt="Tela do Heracles Gym" loading="lazy"></div><div class="card-body"><p class="eyebrow">REACT NATIVE · EXPO</p><h3>Heracles Gym</h3><p>App de academia com navegação mobile, integração com API e autenticação JWT.</p><div class="actions"><a class="pill" href="https://github.com/wilsonmjunior/heracles-app">Ver repositório</a></div></div></article>
 </div>
 </section>
 <section id="experiencia" class="wrap section">
-<p class="eyebrow">CURRÍCULO</p><h2>Experiência<span>.</span></h2>
-<div class="experience">
-<article><div><h3>Alymente</h3><p>Front-end / Mobile Developer</p></div><time>09/2025 – 04/2026</time><p>Arquitetura mobile, integração com Apple Wallet e publicação de builds com EAS.</p></article>
-<article><div><h3>SolarZ</h3><p>Front-end / Mobile Developer</p></div><time>05/2025 – 09/2025</time><p>Desenvolvimento de CRM mobile com React Native, componentes reutilizáveis e APIs REST.</p></article>
-<article><div><h3>Merx</h3><p>Front-end Developer</p></div><time>02/2022 – 05/2025</time><p>Interfaces web e mobile com React e Next.js, integrações REST e observabilidade com Crashlytics e Sentry.</p></article>
-<article><div><h3>Freelance</h3><p>Front-end / Mobile Developer</p></div><time>03/2024 – 03/2025</time><p>Apps iOS e Android com autenticação social, geolocalização e automação de builds.</p></article>
-<article><div><h3>Medpass</h3><p>Front-end Developer</p></div><time>08/2020 – 12/2021</time><p>Produto de saúde digital para web e mobile. Orientação técnica de quatro desenvolvedores front-end.</p></article>
-<article><div><h3>Size</h3><p>Front-end Developer</p></div><time>07/2019 – 01/2020</time><p>Manutenção de sistemas web, protótipos em React e integração de pagamentos.</p></article>
+<p class="eyebrow">CURRÍCULO</p><div class="timeline-heading"><h2>Experiência<span>.</span></h2>
+<div class="graph-controls"><button type="button" class="pill graph-toggle" hidden>
+<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span>Pausar</span></button>
+<button class="pill replay" aria-label="Rever animação" title="Rever animação" type="button" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 1h2v2h2V2h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V9h3v2h2v2h5v-2h2V7h-2V5H7v1h2v2H2z"/></svg></button></div></div>
+<div class="timeline">
+<svg class="routes" aria-hidden="true" fill="none" stroke-width="4" stroke-linecap="round"></svg>
+<article class="milestone" style="--node:#4364ff">
+<div class="station" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18142f" d="M2 0h3v1H2zM1 1h1v1H1zM4 1h1v1H4zM1 2h1v1H1zM3 2h3v1H3zM2 3h1v1H2zM4 3h7v1H4zM2 4h1v1H2zM4 4h1v1H4zM10 4h5v1H10zM2 5h1v1H2zM4 5h1v1H4zM14 5h1v1H14zM2 6h1v1H2zM4 6h1v1H4zM14 6h1v1H14zM2 7h1v1H2zM4 7h1v1H4zM14 7h1v1H14zM2 8h1v1H2zM4 8h7v1H4zM14 8h1v1H14zM2 9h1v1H2zM4 9h1v1H4zM11 9h4v1H11zM2 10h1v1H2zM4 10h1v1H4zM2 11h1v1H2zM4 11h1v1H4zM2 12h1v1H2zM4 12h1v1H4zM1 13h5v1H1zM1 14h1v1H1zM5 14h1v1H5zM1 15h5v1H1z"/><path fill="#fffdf1" d="M2 1h1v1H2zM3 4h1v1H3zM3 5h1v1H3zM6 5h1v1H6zM3 6h1v1H3zM3 7h1v1H3zM3 8h1v1H3zM3 9h1v1H3zM3 10h1v1H3zM3 11h1v1H3z"/><path fill="#ffda27" d="M3 1h1v1H3z"/><path fill="#ff871e" d="M2 2h1v1H2z"/><path fill="#aba8cf" d="M3 3h1v1H3zM3 12h1v1H3zM2 14h3v1H2z"/><path fill="#62eaff" d="M5 4h3v1H5zM5 5h1v1H5zM10 5h1v1H10z"/><path fill="#355afb" d="M8 4h2v1H8zM7 5h3v1H7zM11 5h3v1H11zM5 6h8v1H5zM5 7h4v1H5z"/><path fill="#2435ae" d="M13 6h1v1H13zM9 7h5v1H9zM11 8h3v1H11z"/></svg></div>
+<div class="job"><div class="period">07/2019 – 01/2020</div><h3>Size</h3><div class="role">Front-end Developer</div><p>Manutenção de sistemas web, protótipos em React e integração de pagamentos.</p></div>
+</article>
+<article class="milestone" style="--node:#ef4458">
+<div class="station" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18142f" d="M2 1h4v1H2zM10 1h4v1H10zM1 2h1v1H1zM6 2h1v1H6zM9 2h1v1H9zM14 2h1v1H14zM0 3h1v1H0zM7 3h2v1H7zM15 3h1v1H15zM0 4h1v1H0zM15 4h1v1H15zM0 5h1v1H0zM15 5h1v1H15zM0 6h1v1H0zM15 6h1v1H15zM1 7h1v1H1zM14 7h1v1H14zM2 8h1v1H2zM13 8h1v1H13zM3 9h1v1H3zM12 9h1v1H12zM4 10h1v1H4zM11 10h1v1H11zM5 11h1v1H5zM10 11h1v1H10zM6 12h1v1H6zM9 12h1v1H9zM7 13h2v1H7z"/><path fill="#ff989a" d="M2 2h3v1H2zM1 3h1v1H1zM1 4h1v1H1zM1 5h1v1H1z"/><path fill="#ff334d" d="M5 2h1v1H5zM10 2h3v1H10zM4 3h3v1H4zM9 3h5v1H9zM3 4h11v1H3zM2 5h12v1H2zM1 6h12v1H1zM2 7h10v1H2zM3 8h8v1H3zM4 9h6v1H4zM5 10h4v1H5zM6 11h2v1H6z"/><path fill="#b20e42" d="M13 2h1v1H13zM14 3h1v1H14zM14 4h1v1H14zM14 5h1v1H14zM13 6h2v1H13zM12 7h2v1H12zM11 8h2v1H11zM10 9h2v1H10zM9 10h2v1H9zM8 11h2v1H8zM7 12h2v1H7z"/><path fill="#fffdf1" d="M2 3h2v1H2zM2 4h1v1H2z"/></svg></div>
+<div class="job"><div class="period">08/2020 – 12/2021</div><h3>Medpass</h3><div class="role">Front-end Developer</div><p>Produto de saúde digital para web e mobile. Orientação técnica de quatro desenvolvedores front-end.</p></div>
+</article>
+<article class="milestone" style="--node:#4364ff">
+<div class="station" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18142f" d="M1 0h14v1H1zM0 1h1v1H0zM15 1h1v1H15zM0 2h1v1H0zM2 2h12v1H2zM15 2h1v1H15zM0 3h1v1H0zM2 3h1v1H2zM13 3h1v1H13zM15 3h1v1H15zM0 4h1v1H0zM2 4h1v1H2zM13 4h1v1H13zM15 4h1v1H15zM0 5h1v1H0zM2 5h1v1H2zM13 5h1v1H13zM15 5h1v1H15zM0 6h1v1H0zM2 6h1v1H2zM13 6h1v1H13zM15 6h1v1H15zM0 7h1v1H0zM2 7h1v1H2zM13 7h1v1H13zM15 7h1v1H15zM0 8h1v1H0zM2 8h1v1H2zM13 8h1v1H13zM15 8h1v1H15zM0 9h1v1H0zM2 9h12v1H2zM15 9h1v1H15zM0 10h1v1H0zM15 10h1v1H15zM1 11h14v1H1zM6 12h1v1H6zM9 12h1v1H9zM5 13h1v1H5zM10 13h1v1H10zM4 14h8v1H4z"/><path fill="#fffdf1" d="M1 1h13v1H1zM1 2h1v1H1zM1 3h1v1H1zM1 4h1v1H1zM1 5h1v1H1zM1 6h1v1H1zM1 7h1v1H1zM1 8h1v1H1zM1 9h1v1H1zM1 10h1v1H1z"/><path fill="#aba8cf" d="M14 1h1v1H14zM14 2h1v1H14zM14 3h1v1H14zM14 4h1v1H14zM14 5h1v1H14zM14 6h1v1H14zM14 7h1v1H14zM14 8h1v1H14zM14 9h1v1H14zM2 10h9v1H2zM13 10h2v1H13zM7 12h2v1H7zM6 13h4v1H6z"/><path fill="#302d58" d="M3 3h10v1H3zM3 4h2v1H3zM6 4h4v1H6zM11 4h2v1H11zM3 5h1v1H3zM5 5h6v1H5zM12 5h1v1H12zM4 6h8v1H4zM3 7h1v1H3zM5 7h6v1H5zM12 7h1v1H12zM3 8h2v1H3zM6 8h4v1H6zM11 8h2v1H11z"/><path fill="#62eaff" d="M5 4h1v1H5zM4 5h1v1H4zM3 6h1v1H3zM4 7h1v1H4zM5 8h1v1H5z"/><path fill="#32e596" d="M10 4h1v1H10zM11 5h1v1H11zM12 6h1v1H12zM11 7h1v1H11zM10 8h1v1H10z"/><path fill="#078b72" d="M11 10h2v1H11z"/></svg></div>
+<div class="job"><div class="period">02/2022 – 05/2025</div><h3>Merx</h3><div class="role">Front-end Developer</div><p>Interfaces web e mobile com React e Next.js, integrações REST e observabilidade com Crashlytics e Sentry.</p></div>
+</article>
+<article class="milestone branch" style="--node:#ffb622">
+<div class="station" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18142f" d="M7 0h7v1H7zM6 1h1v1H6zM12 1h1v1H12zM5 2h1v1H5zM11 2h1v1H11zM4 3h1v1H4zM10 3h1v1H10zM3 4h1v1H3zM9 4h1v1H9zM2 5h1v1H2zM8 5h7v1H8zM1 6h1v1H1zM14 6h1v1H14zM0 7h1v1H0zM13 7h1v1H13zM0 8h7v1H0zM12 8h1v1H12zM5 9h1v1H5zM11 9h1v1H11zM4 10h1v1H4zM10 10h1v1H10zM3 11h1v1H3zM9 11h1v1H9zM2 12h1v1H2zM7 12h1v1H7zM1 13h1v1H1zM6 13h1v1H6zM1 14h1v1H1zM5 14h1v1H5zM1 15h4v1H1z"/><path fill="#fff58c" d="M7 1h1v1H7zM6 2h1v1H6zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3zM2 6h1v1H2zM1 7h1v1H1z"/><path fill="#fffdf1" d="M8 1h1v1H8zM7 2h1v1H7zM6 3h1v1H6zM5 4h1v1H5zM4 5h1v1H4zM3 6h1v1H3zM2 7h1v1H2z"/><path fill="#ffda27" d="M9 1h2v1H9zM8 2h2v1H8zM7 3h2v1H7zM6 4h2v1H6zM5 5h3v1H5zM4 6h8v1H4zM3 7h8v1H3zM7 8h3v1H7zM6 9h3v1H6zM5 10h3v1H5zM4 11h3v1H4zM3 12h2v1H3zM2 13h2v1H2zM2 14h1v1H2z"/><path fill="#ff871e" d="M11 1h1v1H11zM10 2h1v1H10zM9 3h1v1H9zM8 4h1v1H8zM12 6h2v1H12zM11 7h2v1H11zM10 8h2v1H10zM9 9h2v1H9zM8 10h2v1H8zM7 11h2v1H7zM5 12h2v1H5zM4 13h2v1H4zM3 14h2v1H3z"/></svg></div>
+<div class="job"><div class="period">03/2024 – 03/2025</div><h3>Freelance</h3><div class="role">Front-end / Mobile Developer</div><p>Apps iOS e Android com autenticação social, geolocalização e automação de builds.</p></div>
+</article>
+<article class="milestone" style="--node:#ff8142">
+<div class="station" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18142f" d="M7 0h2v1H7zM2 1h2v1H2zM6 1h1v1H6zM9 1h1v1H9zM12 1h2v1H12zM1 2h1v1H1zM4 2h1v1H4zM6 2h4v1H6zM11 2h1v1H11zM14 2h1v1H14zM2 3h2v1H2zM5 3h6v1H5zM12 3h2v1H12zM4 4h1v1H4zM11 4h1v1H11zM3 5h1v1H3zM12 5h1v1H12zM1 6h3v1H1zM12 6h3v1H12zM0 7h1v1H0zM3 7h1v1H3zM12 7h1v1H12zM15 7h1v1H15zM0 8h1v1H0zM3 8h1v1H3zM12 8h1v1H12zM15 8h1v1H15zM1 9h3v1H1zM12 9h3v1H12zM3 10h1v1H3zM12 10h1v1H12zM4 11h1v1H4zM11 11h1v1H11zM2 12h2v1H2zM5 12h6v1H5zM12 12h2v1H12zM1 13h1v1H1zM4 13h1v1H4zM6 13h4v1H6zM11 13h1v1H11zM14 13h1v1H14zM2 14h2v1H2zM6 14h1v1H6zM9 14h1v1H9zM12 14h2v1H12zM7 15h2v1H7z"/><path fill="#ffda27" d="M7 1h2v1H7zM3 2h1v1H3zM12 2h1v1H12zM6 4h4v1H6zM6 5h5v1H6zM5 6h6v1H5zM1 7h2v1H1zM4 7h7v1H4zM13 7h2v1H13zM1 8h2v1H1zM4 8h7v1H4zM13 8h2v1H13zM5 9h5v1H5zM6 10h3v1H6zM3 13h1v1H3zM12 13h1v1H12zM7 14h2v1H7z"/><path fill="#ff871e" d="M2 2h1v1H2zM13 2h1v1H13zM10 4h1v1H10zM11 5h1v1H11zM11 6h1v1H11zM11 7h1v1H11zM11 8h1v1H11zM4 9h1v1H4zM10 9h2v1H10zM4 10h2v1H4zM9 10h3v1H9zM5 11h6v1H5zM2 13h1v1H2zM13 13h1v1H13z"/><path fill="#fff58c" d="M5 4h1v1H5zM4 5h1v1H4zM4 6h1v1H4z"/><path fill="#fffdf1" d="M5 5h1v1H5z"/></svg></div>
+<div class="job"><div class="period">05/2025 – 09/2025</div><h3>SolarZ</h3><div class="role">Front-end / Mobile Developer</div><p>Desenvolvimento de CRM mobile com React Native, componentes reutilizáveis e APIs REST.</p></div>
+</article>
+<article class="milestone" style="--node:#20b77c">
+<div class="station" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#18142f" d="M6 0h4v1H6zM5 1h1v1H5zM10 1h1v1H10zM5 2h1v1H5zM10 2h1v1H10zM4 3h1v1H4zM11 3h1v1H11zM0 4h5v1H0zM11 4h5v1H11zM0 5h1v1H0zM15 5h1v1H15zM1 6h1v1H1zM14 6h1v1H14zM2 7h1v1H2zM13 7h1v1H13zM3 8h1v1H3zM12 8h1v1H12zM3 9h1v1H3zM12 9h1v1H12zM2 10h1v1H2zM13 10h1v1H13zM2 11h1v1H2zM13 11h1v1H13zM1 12h1v1H1zM7 12h2v1H7zM14 12h1v1H14zM1 13h1v1H1zM5 13h2v1H5zM9 13h2v1H9zM14 13h1v1H14zM1 14h1v1H1zM3 14h2v1H3zM11 14h2v1H11zM14 14h1v1H14zM1 15h2v1H1zM13 15h2v1H13z"/><path fill="#fff58c" d="M6 1h1v1H6zM2 5h1v1H2z"/><path fill="#fffdf1" d="M7 1h2v1H7zM6 2h1v1H6zM5 3h1v1H5zM5 4h1v1H5zM1 5h1v1H1zM3 5h1v1H3zM3 10h1v1H3z"/><path fill="#32e596" d="M9 1h1v1H9zM7 2h2v1H7zM6 3h4v1H6zM6 4h4v1H6zM4 5h10v1H4zM2 6h11v1H2zM3 7h9v1H3zM4 8h7v1H4zM4 9h7v1H4zM4 10h8v1H4zM3 11h4v1H3zM9 11h3v1H9zM2 12h3v1H2zM6 12h1v1H6zM10 12h2v1H10zM2 13h2v1H2z"/><path fill="#078b72" d="M9 2h1v1H9zM10 3h1v1H10zM10 4h1v1H10zM14 5h1v1H14zM13 6h1v1H13zM12 7h1v1H12zM11 8h1v1H11zM11 9h1v1H11zM12 10h1v1H12zM7 11h2v1H7zM12 11h1v1H12zM5 12h1v1H5zM9 12h1v1H9zM12 12h2v1H12zM4 13h1v1H4zM11 13h3v1H11zM2 14h1v1H2zM13 14h1v1H13z"/></svg></div>
+<div class="job"><div class="period">09/2025 – 04/2026</div><h3>Alymente</h3><div class="role">Front-end / Mobile Developer</div><p>Arquitetura mobile, integração com Apple Wallet e publicação de builds com EAS.</p></div>
+</article>
+<article class="milestone current-job" style="--node:#8972ff">
+<div class="station" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="#20183e" d="M5 0h4v2H7v2H6v4h2v2h5V9h2v4h-2v2h-3v1H5v-1H3v-2H1v-3H0V5h1V3h2V1h2Z"/>
+<path fill="#9374ff" d="M5 1h2v1H6v2H5v4h2v3h6v-1h1v2h-2v2H9v1H5v-1H3v-2H2V9H1V5h1V3h2V2h1Z"/>
+<path fill="#d9c9ff" d="M5 1h2v1H6v2H5v4h2v2H5V9H4V4H3v2H2V4h1V3h1V2h1Z"/>
+<path fill="#6045ca" d="M2 9h1v2h2v2h5v-1h3v1h-1v1H9v1H5v-1H3v-2H2Z"/>
+<path fill="#ffbe15" d="M12 0h1v2h2v1h-2v2h-1V3h-2V2h2ZM9 5h1v1h1v1h-1v1H9V7H8V6h1Z"/>
+</svg></div>
+<div class="job"><div class="period"><time datetime="2026-06">06/2026</time> – Atual</div><h3>SleepUp</h3><div class="role">Desenvolvedor Mobile</div><p>Desenvolvo o aplicativo de saúde do sono da SleepUp para iOS e Android. Integro o app ao Apple Watch e a smartwatches Android usando os SDKs de cada plataforma. Fiz a configuração inicial do miniprograma do WeChat e implemento novas funcionalidades.</p></div>
+</article>
 </div>
-<div class="education"><div><p class="eyebrow">FORMAÇÃO</p><h3>Sistemas de Informação</h3><p>Unoeste · 2019</p><p>Rocketseat · Full Stack Mobile Bootcamp (2020) e Ignite (2023–2024)</p></div><a class="pill" href="curriculo-en.pdf" download>Baixar currículo em inglês ↓</a></div>
+<div class="education"><div><p class="eyebrow">FORMAÇÃO</p><h3>Sistemas de Informação</h3><p>Unoeste · 2019</p><p>Rocketseat · Full Stack Mobile Bootcamp (2020) e Ignite (2023–2024)</p></div><div class="cv-files"><p class="eyebrow">CURRÍCULO EM PDF</p><a class="pill" href="curriculo-pt.pdf" download="Wilson-Matokanovic-Junior-PT.pdf">Português</a><a class="pill" href="curriculo-en.pdf" download="Wilson-Matokanovic-Junior-EN.pdf" hreflang="en">English</a></div></div>
 </section>
-<section id="contato" class="wrap section"><div class="contact"><p class="eyebrow">CONTATO</p><h2>Vamos conversar<span>?</span></h2><div class="actions"><a class="pill primary" href="https://wa.me/5518996792027">WhatsApp ↗</a><a class="pill" href="mailto:wilsonmjuniorx@gmail.com">Enviar e-mail ↗</a><a class="pill" href="https://www.linkedin.com/in/wilsonmatokanovic">LinkedIn ↗</a><a class="pill" href="https://github.com/wilsonmjunior">GitHub ↗</a></div></div></section>
+<section id="contato" class="wrap section"><div class="contact"><p class="eyebrow">CONTATO</p><h2>Vamos conversar<span>?</span></h2><div class="actions"><a class="pill primary" href="https://wa.me/5518996792027">WhatsApp</a><a class="pill" href="mailto:wilsonmjuniorx@gmail.com">Enviar e-mail</a><a class="pill" href="https://www.linkedin.com/in/wilsonmatokanovic">LinkedIn</a><a class="pill" href="https://github.com/wilsonmjunior">GitHub</a></div></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#inicio">wm<span>.</span></a><small>Wilson Matokanovic Junior</small><a href="#inicio">Voltar ao topo ↑</a></footer>
+<footer class="wrap"><a class="brand" href="#inicio">wm<span>.</span></a><small>Wilson Matokanovic Junior</small><a href="#inicio">Voltar ao topo</a></footer>
+<dialog class="webview" aria-label="Navegador do GitHub">
+<div class="titlebar"><button type="button" aria-label="Fechar" autofocus>×</button><strong><i></i>GitHub</strong><button type="button" aria-label="Maximizar" aria-pressed="false">□</button></div>
+<iframe title="Perfil e repositórios de Wilson no GitHub"></iframe>
+<div class="gamepad">
+<div class="cross" role="group" aria-label="Direcional">
+<button data-key="up" aria-label="Item anterior">▲</button><button data-key="left" aria-label="Página anterior">◀</button>
+<button data-key="right" aria-label="Próxima página">▶</button><button data-key="down" aria-label="Próximo item">▼</button>
+</div>
+<div class="system-buttons"><button data-key="home">Perfil</button><button data-key="search">Buscar</button></div>
+<div class="ab"><button data-key="back" aria-label="B, voltar">B</button><button data-key="open" aria-label="A, abrir item">A</button></div>
+</div>
+</dialog>
+<script src="finder/window.js"></script>
+<script src="motion/coins.js"></script>
 </body></html>
