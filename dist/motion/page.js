@@ -36,6 +36,16 @@ if (!reducedMotion.matches && scrollY < 40) enter(document.querySelector('.intro
 reducedMotion.addEventListener('change', syncMotion);
 syncMotion();
 const consoleButton=document.querySelector('.machine');
+// Rounded cross sections share the front panel's outline as the case tilts.
+const shell=consoleButton.querySelector('.shell');
+for(let n=30;n>0;n--){
+  const slice=document.createElement('i');
+  const bevel=Math.max(0,n-25);
+  slice.style.transform='translateZ('+(-n*.53)+'em)';
+  slice.style.inset=(bevel*bevel*.05)+'em';
+  slice.style.setProperty('--shade', n===10 || n===11 ? 46 : n===9 ? 96 : 82-n*.52-bevel*2);
+  shell.append(slice);
+}
 consoleButton.onclick=()=>{
   consoleButton.setAttribute('aria-pressed',consoleButton.getAttribute('aria-pressed')!=='true');
   if(!reducedMotion.matches)consoleButton.querySelector('.screen').animate([
@@ -46,8 +56,8 @@ const stage=consoleButton.parentElement;
 stage.onpointermove=e=>{
   if(reducedMotion.matches||e.pointerType!=='mouse')return;
   const r=stage.getBoundingClientRect();
-  consoleButton.style.setProperty('--x',(0.5-(e.clientY-r.top)/r.height)*15+'deg');
-  consoleButton.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*22+'deg');
+  consoleButton.style.setProperty('--x',(0.5-(e.clientY-r.top)/r.height)*10+'deg');
+  consoleButton.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*16+'deg');
 };
 stage.onpointerleave=()=>consoleButton.removeAttribute('style');
 consoleButton.addEventListener('click',()=>{
